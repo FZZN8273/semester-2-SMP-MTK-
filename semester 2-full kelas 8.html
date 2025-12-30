@@ -1,0 +1,3298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika Interaktif - SMP Kelas 8</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+    <style>
+        /* Reset dan variabel CSS */
+        :root {
+            /* Tema Terang (default) */
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e9ecef;
+            --text-primary: #212529;
+            --text-secondary: #495057;
+            --text-muted: #6c757d;
+            --accent-primary: #4361ee;
+            --accent-secondary: #3a0ca3;
+            --accent-success: #4cc9f0;
+            --accent-warning: #f72585;
+            --border-color: #dee2e6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --radius-lg: 12px;
+        }
+
+        .dark-mode {
+            /* Tema Gelap */
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-tertiary: #2d2d2d;
+            --text-primary: #f8f9fa;
+            --text-secondary: #e9ecef;
+            --text-muted: #adb5bd;
+            --accent-primary: #4895ef;
+            --accent-secondary: #4361ee;
+            --accent-success: #4cc9f0;
+            --accent-warning: #f72585;
+            --border-color: #495057;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 1rem;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+                padding: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 960px;
+                padding: 2rem;
+            }
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Toggle tema */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-tertiary);
+            transition: 0.4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--bg-secondary);
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent-primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Tombol */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-size: 0.9rem;
+            min-height: 44px; /* Untuk aksesibilitas touch */
+        }
+
+        .btn:hover {
+            background-color: var(--accent-secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-primary);
+            color: white;
+        }
+
+        .btn-success {
+            background-color: var(--accent-success);
+        }
+
+        .btn-success:hover {
+            background-color: #3aa8d0;
+        }
+
+        .btn-warning {
+            background-color: var(--accent-warning);
+        }
+
+        .btn-warning:hover {
+            background-color: #d91a6f;
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+            min-height: 36px;
+        }
+
+        /* Card dan sections */
+        .card {
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.8rem 0;
+            color: var(--text-secondary);
+            padding-bottom: 0.3rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* Form elements */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        /* Login/Register page */
+        .login-container {
+            max-width: 400px;
+            margin: 3rem auto;
+        }
+
+        .login-card {
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .login-description {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .login-note {
+            background-color: var(--bg-tertiary);
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-top: 1.5rem;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .login-note strong {
+            color: var(--accent-primary);
+        }
+
+        .login-note p {
+            margin-bottom: 0.5rem;
+        }
+
+        .login-note ul {
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-note li {
+            margin-bottom: 0.3rem;
+        }
+
+        .tab-container {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: var(--accent-primary);
+            border-bottom-color: var(--accent-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Materi dan bab */
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .chapter-card {
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--accent-primary);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .chapter-card.locked {
+            opacity: 0.7;
+            cursor: not-allowed;
+            border-left-color: var(--text-muted);
+        }
+
+        .chapter-card.locked:hover {
+            transform: none;
+            box-shadow: var(--shadow);
+        }
+
+        .chapter-number {
+            font-size: 0.9rem;
+            color: var(--accent-primary);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .chapter-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .chapter-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: var(--bg-tertiary);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent-success);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        /* Halaman bab */
+        .chapter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .chapter-content {
+            line-height: 1.7;
+        }
+
+        .chapter-content p {
+            margin-bottom: 1rem;
+        }
+
+        .chapter-content ul, .chapter-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .chapter-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .formula-box {
+            background-color: var(--bg-tertiary);
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin: 1rem 0;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+
+        .example-box {
+            background-color: var(--bg-primary);
+            border-left: 4px solid var(--accent-success);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .exercise-box {
+            background-color: var(--bg-primary);
+            border-left: 4px solid var(--accent-warning);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .learning-method {
+            background-color: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .method-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+
+        .method-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .method-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .text-area {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            min-height: 120px;
+            resize: vertical;
+            margin-bottom: 1rem;
+        }
+
+        .text-area:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .modal-content {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Donasi page */
+        .donation-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .donation-card {
+            background-color: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .donation-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .donation-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .donation-details {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .qris-container {
+            background-color: white;
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin: 1rem auto;
+            max-width: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .qris-placeholder {
+            width: 200px;
+            height: 200px;
+            background-color: #f0f0f0;
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .qris-placeholder .emoji {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Admin panel */
+        .admin-panel {
+            background-color: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .admin-table th {
+            background-color: var(--bg-secondary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .admin-table tr:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-premium {
+            background-color: rgba(76, 201, 240, 0.2);
+            color: var(--accent-success);
+        }
+
+        .status-regular {
+            background-color: rgba(108, 117, 125, 0.2);
+            color: var(--text-muted);
+        }
+
+        /* Profil dan streak */
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-card {
+            background-color: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .profile-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .streak-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .streak-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-warning);
+        }
+
+        .streak-fire {
+            font-size: 1.8rem;
+        }
+
+        /* Quiz/Timer Styles */
+        .timer-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background-color: var(--bg-tertiary);
+            border-radius: var(--radius);
+        }
+
+        .timer-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-warning);
+            font-family: monospace;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: var(--bg-tertiary);
+            border-radius: var(--radius);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem;
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .quiz-option:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .quiz-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .quiz-option.correct {
+            background-color: rgba(76, 201, 240, 0.2);
+            border: 2px solid var(--accent-success);
+        }
+
+        .quiz-option.incorrect {
+            background-color: rgba(247, 37, 133, 0.2);
+            border: 2px solid var(--accent-warning);
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .quiz-results {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+            margin: 1rem 0;
+        }
+
+        .motivation-message {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin: 1rem 0;
+            font-style: italic;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-progress-bar {
+            flex-grow: 1;
+            height: 8px;
+            background-color: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0 1rem;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background-color: var(--accent-primary);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .chapter-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .method-actions {
+                flex-direction: column;
+            }
+            
+            .quiz-navigation {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Animasi emoji */
+        .emoji-animation {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Pulse animation untuk timer */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .timer-pulse {
+            animation: pulse 1s infinite;
+        }
+
+        /* Hidden elements */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Utility classes */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-1 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+        
+        .mb-3 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .mt-1 {
+            margin-top: 0.5rem;
+        }
+        
+        .mt-2 {
+            margin-top: 1rem;
+        }
+        
+        .mt-3 {
+            margin-top: 1.5rem;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .gap-1 {
+            gap: 0.5rem;
+        }
+        
+        .gap-2 {
+            gap: 1rem;
+        }
+        
+        .w-full {
+            width: 100%;
+        }
+        
+        .grid {
+            display: grid;
+        }
+        
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        @media (max-width: 640px) {
+            .grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header (akan ditampilkan setelah login) -->
+        <header id="header" class="hidden">
+            <div class="logo">
+                <span class="emoji-animation">📚</span>
+                <span>Matematika Interaktif</span>
+            </div>
+            <div class="header-controls">
+                <div class="theme-toggle">
+                    <span>🌙</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="themeToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span>☀️</span>
+                </div>
+                <button id="profileBtn" class="btn btn-outline">Profil</button>
+                <button id="donationBtn" class="btn btn-outline">Donasi</button>
+                <button id="logoutBtn" class="btn btn-outline">Keluar</button>
+                <!-- Tombol Admin hanya muncul untuk admin -->
+                <button id="adminBtn" class="btn btn-warning hidden">Admin</button>
+            </div>
+        </header>
+
+        <!-- Halaman Login/Register -->
+        <div id="loginPage" class="login-container">
+            <div class="login-card card">
+                <div class="login-logo">📚</div>
+                <h1 class="login-title">Matematika Interaktif</h1>
+                <p class="login-description">Platform pembelajaran offline untuk Matematika SMP Kelas 8. Belajar dengan metode Active Recall & Blurting untuk pemahaman mendalam.</p>
+                
+                <!-- Catatan keamanan yang lebih jelas -->
+                <div class="login-note">
+                    <p><strong>🔒 Sistem Keamanan & Penyimpanan Data:</strong></p>
+                    <p><strong>Website ini dibuat oleh pengembang edukasi independen untuk pembelajaran offline semata.</strong></p>
+                    <ul>
+                        <li><strong>Bukan scam/hacking:</strong> Website ini murni untuk edukasi, tidak meminta data pribadi penting</li>
+                        <li><strong>Gunakan username/password khusus:</strong> Buat username dan password khusus untuk platform ini, jangan gunakan password akun penting lainnya</li>
+                        <li><strong>Data lokal sepenuhnya:</strong> Semua data disimpan di perangkat Anda sendiri (localStorage browser)</li>
+                        <li><strong>Tidak ada server eksternal:</strong> Tidak ada data yang dikirim ke manapun, semua berjalan offline</li>
+                        <li><strong>Hanya untuk pembelajaran:</strong> Website ini hanya berisi materi matematika kelas 8 dan fitur belajar</li>
+                    </ul>
+                    <p><em>Dibuat dengan ❤️ untuk membantu siswa belajar mandiri. Jika ada pertanyaan, hubungi kontak di halaman donasi.</em></p>
+                </div>
+                
+                <div class="tab-container">
+                    <div class="tab active" data-tab="login">Masuk</div>
+                    <div class="tab" data-tab="register">Daftar</div>
+                </div>
+                
+                <!-- Form Login -->
+                <div id="loginTab" class="tab-content active">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginUsername" class="form-label">Username</label>
+                            <input type="text" id="loginUsername" class="form-input" placeholder="Masukkan username" required>
+                            <small class="text-muted">Gunakan username yang Anda buat saat mendaftar</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" id="loginPassword" class="form-input" placeholder="Masukkan password" required>
+                            <small class="text-muted">Password disimpan aman di perangkat Anda sendiri</small>
+                        </div>
+                        <button type="submit" class="btn w-full mb-2">Masuk</button>
+                    </form>
+                </div>
+                
+                <!-- Form Register -->
+                <div id="registerTab" class="tab-content">
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerUsername" class="form-label">Username</label>
+                            <input type="text" id="registerUsername" class="form-input" placeholder="Buat username unik" required minlength="3">
+                            <small class="text-muted">Minimal 3 karakter, gunakan huruf dan angka (contoh: siswa123)</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword" class="form-label">Password</label>
+                            <input type="password" id="registerPassword" class="form-input" placeholder="Buat password khusus" required minlength="4">
+                            <small class="text-muted">Minimal 4 karakter. <strong>Gunakan password khusus untuk platform ini saja</strong></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword" class="form-label">Konfirmasi Password</label>
+                            <input type="password" id="confirmPassword" class="form-input" placeholder="Ulangi password" required>
+                            <small class="text-muted">Pastikan password sama dengan di atas</small>
+                        </div>
+                        <button type="submit" class="btn w-full mb-2">Daftar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Utama (Daftar Bab) -->
+        <div id="mainPage" class="hidden">
+            <div class="card">
+                <h1 class="section-title">📘 Matematika SMP Kelas 8 - Semester 2</h1>
+                <p>Pilih bab untuk memulai pembelajaran. Selesaikan setiap bab secara berurutan untuk membuka bab berikutnya.</p>
+                
+                <div class="profile-info mt-2" id="userProfileInfo"></div>
+                
+                <div class="chapter-grid" id="chapterGrid"></div>
+            </div>
+        </div>
+
+        <!-- Halaman Bab Detail -->
+        <div id="chapterPage" class="hidden">
+            <div class="chapter-header">
+                <button id="backBtn" class="btn btn-outline">← Kembali</button>
+                <div class="flex items-center gap-2">
+                    <span id="chapterStatusBadge" class="status-badge status-regular">Belum Selesai</span>
+                    <button id="markCompleteBtn" class="btn btn-success">Tandai Selesai</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h1 class="section-title" id="chapterTitle"></h1>
+                
+                <div class="learning-method">
+                    <h3 class="method-title">💡 Tips Belajar Bab Ini</h3>
+                    <div class="method-content">
+                        <p>1. Baca penjelasan konsep dengan seksama</p>
+                        <p>2. Pahami contoh yang diberikan sebelum mencoba latihan</p>
+                        <p>3. Gunakan metode Active Recall dan Blurting untuk menguji pemahaman</p>
+                        <p>4. Review materi yang sulit dipahami</p>
+                    </div>
+                </div>
+                
+                <div id="chapterContent"></div>
+                
+                <!-- Latihan Soal dengan Timer -->
+                <div class="learning-method mt-3">
+                    <h3 class="method-title">⏱️ Latihan Soal Cepat</h3>
+                    <p class="mb-2">Pilih durasi latihan untuk menguji pemahamanmu dengan soal pilihan ganda:</p>
+                    <div class="method-actions">
+                        <button class="btn btn-outline" onclick="startQuiz(5)">5 menit (5 soal)</button>
+                        <button class="btn btn-outline" onclick="startQuiz(10)">10 menit (25 soal)</button>
+                        <button class="btn btn-outline" onclick="startQuiz(25)">25 menit (50 soal)</button>
+                    </div>
+                    <p class="text-muted mt-1"><small>Latihan akan dinilai otomatis dengan feedback langsung</small></p>
+                </div>
+                
+                <!-- Active Recall Section -->
+                <div class="learning-method mt-3">
+                    <h3 class="method-title">🧠 Active Recall</h3>
+                    <p class="mb-2">Jawab pertanyaan berikut tanpa melihat materi untuk menguji pemahaman:</p>
+                    <div id="activeRecallQuestions"></div>
+                    <div class="method-actions">
+                        <button id="checkRecallBtn" class="btn btn-success">Periksa Jawaban</button>
+                    </div>
+                </div>
+                
+                <!-- Blurting Method Section -->
+                <div class="learning-method mt-3">
+                    <h3 class="method-title">✍️ Blurting Method</h3>
+                    <p class="mb-2">Tulis semua yang Anda ingat tentang bab ini tanpa melihat materi:</p>
+                    <textarea id="blurtingText" class="text-area" placeholder="Tulis semua yang Anda ingat tentang materi ini..."></textarea>
+                    <div class="method-actions">
+                        <button id="saveBlurtingBtn" class="btn">Simpan Blurting</button>
+                        <button id="viewBlurtingBtn" class="btn btn-outline">Lihat Blurting Sebelumnya</button>
+                    </div>
+                </div>
+                
+                <!-- Checklist Selesai -->
+                <div class="learning-method mt-3">
+                    <h3 class="method-title">✅ Checklist Penyelesaian Bab</h3>
+                    <div id="completionChecklist">
+                        <p><input type="checkbox" id="check1"> Semua section dibaca dan dipahami</p>
+                        <p><input type="checkbox" id="check2"> Minimal satu Active Recall dikerjakan</p>
+                        <p><input type="checkbox" id="check3"> Blurting method dikerjakan</p>
+                        <p><input type="checkbox" id="check4"> Latihan soal selesai dikerjakan</p>
+                    </div>
+                    <div class="progress-bar mt-2">
+                        <div id="chapterProgressFill" class="progress-fill"></div>
+                    </div>
+                    <p id="progressText" class="text-center mt-1">0% selesai</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Profil -->
+        <div id="profilePage" class="hidden">
+            <div class="card">
+                <div class="chapter-header">
+                    <button id="backFromProfileBtn" class="btn btn-outline">← Kembali</button>
+                </div>
+                
+                <h1 class="section-title">👤 Profil Pengguna</h1>
+                
+                <div class="profile-info">
+                    <div class="profile-card">
+                        <div class="profile-value" id="profileUsername"></div>
+                        <div class="profile-label">Username</div>
+                    </div>
+                    <div class="profile-card">
+                        <div class="profile-value" id="profileStreak"></div>
+                        <div class="profile-label">Streak Belajar</div>
+                    </div>
+                    <div class="profile-card">
+                        <div class="profile-value" id="profileChapters"></div>
+                        <div class="profile-label">Bab Terselesaikan</div>
+                    </div>
+                    <div class="profile-card">
+                        <div class="profile-value" id="profileStatus"></div>
+                        <div class="profile-label">Status Premium</div>
+                    </div>
+                </div>
+                
+                <div class="streak-container">
+                    <span class="streak-fire">🔥</span>
+                    <span class="streak-value" id="streakValue">0</span>
+                    <span class="streak-fire">🔥</span>
+                </div>
+                <p class="text-center text-muted mb-3">Lanjutkan belajar setiap hari untuk meningkatkan streak!</p>
+                
+                <div class="learning-method">
+                    <h3 class="method-title">📈 Progress Pembelajaran</h3>
+                    <div id="progressChart"></div>
+                </div>
+                
+                <div class="learning-method mt-3">
+                    <h3 class="method-title">🎮 Akses Game Edukasi</h3>
+                    <p>Fitur game edukasi tersedia untuk pengguna premium. Game membantu memperdalam pemahaman materi dengan cara yang menyenangkan.</p>
+                    <div id="gameAccess" class="mt-2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Donasi -->
+        <div id="donationPage" class="hidden">
+            <div class="card">
+                <div class="chapter-header">
+                    <button id="backFromDonationBtn" class="btn btn-outline">← Kembali</button>
+                </div>
+                
+                <h1 class="section-title">❤️ Dukung Pengembangan</h1>
+                <p class="mb-3">Donasi Anda membantu pengembangan platform ini. Donasi bersifat sukarela dan tidak memengaruhi akses materi dasar.</p>
+                
+                <div class="donation-options">
+                    <div class="donation-card">
+                        <div class="donation-icon">📱</div>
+                        <h3 class="donation-title">QRIS</h3>
+                        <p class="donation-details">Scan kode QRIS untuk donasi via berbagai e-wallet dan bank</p>
+                        <div class="qris-container">
+                            <div class="qris-placeholder">
+                                <div class="emoji">💰</div>
+                                <div>QRIS Donasi</div>
+                                <div>Scan dengan aplikasi bank/e-wallet</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="donation-card">
+                        <div class="donation-icon">💳</div>
+                        <h3 class="donation-title">GoPay</h3>
+                        <p class="donation-details">Donasi via GoPay ke nomor berikut:</p>
+                        <div class="formula-box text-center">
+                            <strong>087817343826</strong><br>
+                            a/n Firqiadi
+                        </div>
+                    </div>
+                    
+                    <div class="donation-card">
+                        <div class="donation-icon">💬</div>
+                        <h3 class="donation-title">WhatsApp Donasi</h3>
+                        <p class="donation-details">Hubungi kami via WhatsApp untuk konfirmasi donasi:</p>
+                        <a href="https://wa.me/6287817343826" class="btn w-full mt-2" target="_blank">💬 WhatsApp Donasi</a>
+                    </div>
+                </div>
+                
+                <div class="learning-method mt-3">
+                    <h3 class="method-title">💎 Manfaat Premium</h3>
+                    <p>Setelah donasi dikonfirmasi admin, Anda akan mendapatkan:</p>
+                    <ul class="mt-1">
+                        <li>🎮 Akses game edukasi untuk pendalaman materi</li>
+                        <li>📊 Latihan tambahan dan soal lanjutan</li>
+                        <li>🔥 Streak dibekukan hingga 30 hari (tidak reset jika absen)</li>
+                        <li>🚀 Prioritas dalam pengembangan fitur baru</li>
+                    </ul>
+                    <p class="mt-2"><strong>Catatan:</strong> Status premium diaktifkan secara manual oleh admin setelah konfirmasi donasi.</p>
+                </div>
+                
+                <div class="learning-method mt-3">
+                    <h3 class="method-title">📞 Kontak & Laporan</h3>
+                    <p>Laporan bug, saran, atau penyalahgunaan website:</p>
+                    <div class="method-actions mt-2">
+                        <a href="https://wa.me/6287817343826" class="btn btn-outline" target="_blank">WhatsApp Laporan</a>
+                        <a href="https://instagram.com/mfznndii_0605" class="btn btn-outline" target="_blank">Instagram</a>
+                    </div>
+                    <p class="mt-2"><strong>Peringatan:</strong> Jika ada yang menjual website ini, harap laporkan. Kami terbuka menerima saran dan pengembangan dengan itikad baik.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Admin Panel -->
+        <div id="adminPage" class="hidden">
+            <div class="card">
+                <div class="chapter-header">
+                    <button id="backFromAdminBtn" class="btn btn-outline">← Kembali</button>
+                    <h1 class="section-title">🔧 Admin Panel</h1>
+                </div>
+                
+                <p class="mb-3">Panel admin untuk mengelola user dan konfirmasi premium.</p>
+                
+                <div class="admin-panel">
+                    <h3 class="section-subtitle">👥 Daftar Pengguna</h3>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Bab Selesai</th>
+                                <th>Streak</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUserList"></tbody>
+                    </table>
+                    
+                    <h3 class="section-subtitle mt-3">⚙️ Admin Tools</h3>
+                    <div class="method-actions">
+                        <button id="refreshUsersBtn" class="btn">Refresh Data</button>
+                        <button id="resetAllBtn" class="btn btn-warning">Reset Semua Progress</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Kelulusan Bab -->
+    <div id="completionModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-emoji" id="completionEmoji">🎉</div>
+            <h2 class="modal-title" id="completionTitle">Selamat!</h2>
+            <div class="modal-content" id="completionMessage">
+                <!-- Pesan kelulusan akan dimuat secara dinamis -->
+            </div>
+            <button id="closeCompletionModal" class="btn w-full">Lanjutkan Belajar</button>
+        </div>
+    </div>
+
+    <!-- Modal Blurting Sebelumnya -->
+    <div id="blurtingModal" class="modal-overlay">
+        <div class="modal">
+            <h2 class="modal-title">✍️ Blurting Sebelumnya</h2>
+            <div class="modal-content">
+                <p id="previousBlurtingText"></p>
+                <p class="text-muted mt-2" id="blurtingDate"></p>
+            </div>
+            <button id="closeBlurtingModal" class="btn w-full">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Modal Admin Login (Tersembunyi) -->
+    <div id="adminLoginModal" class="modal-overlay">
+        <div class="modal">
+            <h2 class="modal-title">🔐 Admin Login</h2>
+            <div class="modal-content">
+                <p>Masukkan kredensial admin untuk mengakses panel admin.</p>
+                <form id="adminLoginForm" class="mt-2">
+                    <div class="form-group">
+                        <label for="adminEmail" class="form-label">Email</label>
+                        <input type="email" id="adminEmail" class="form-input" placeholder="Masukkan email admin">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword" class="form-label">Password</label>
+                        <input type="password" id="adminPassword" class="form-input" placeholder="Masukkan password admin">
+                    </div>
+                    <button type="submit" class="btn w-full">Masuk sebagai Admin</button>
+                </form>
+            </div>
+            <button id="closeAdminLoginModal" class="btn btn-outline w-full mt-2">Batal</button>
+        </div>
+    </div>
+
+    <!-- Modal Quiz -->
+    <div id="quizModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header flex justify-between items-center mb-3">
+                <h2 class="modal-title">⏱️ Latihan Soal</h2>
+                <div class="timer-container">
+                    <span class="timer-emoji">⏰</span>
+                    <span class="timer-display" id="quizTimer">05:00</span>
+                </div>
+            </div>
+            
+            <div class="quiz-progress">
+                <span id="currentQuestion">Soal 1</span>
+                <div class="quiz-progress-bar">
+                    <div id="quizProgressFill" class="quiz-progress-fill"></div>
+                </div>
+                <span id="totalQuestions">dari 5</span>
+            </div>
+            
+            <div class="modal-content">
+                <div id="quizQuestionsContainer"></div>
+                
+                <div class="quiz-navigation mt-3">
+                    <button id="prevQuestionBtn" class="btn btn-outline" disabled>← Sebelumnya</button>
+                    <button id="nextQuestionBtn" class="btn">Selanjutnya →</button>
+                </div>
+                
+                <button id="submitQuizBtn" class="btn btn-success w-full mt-3 hidden">Selesai & Lihat Hasil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Quiz Results -->
+    <div id="quizResultsModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-emoji" id="resultsEmoji">🏆</div>
+            <h2 class="modal-title">Hasil Latihan</h2>
+            
+            <div class="quiz-results">
+                <div class="score-display" id="quizScore">0%</div>
+                <div class="text-muted mb-2">Nilai Akhir</div>
+                
+                <div class="motivation-message" id="motivationMessage">
+                    <!-- Pesan motivasi akan dimuat di sini -->
+                </div>
+                
+                <div class="grid grid-cols-2 gap-2 mt-3">
+                    <div class="profile-card">
+                        <div class="profile-value" id="correctAnswers">0</div>
+                        <div class="profile-label">Benar</div>
+                    </div>
+                    <div class="profile-card">
+                        <div class="profile-value" id="wrongAnswers">0</div>
+                        <div class="profile-label">Salah</div>
+                    </div>
+                </div>
+                
+                <div class="mt-3">
+                    <button id="reviewQuizBtn" class="btn btn-outline">Review Jawaban</button>
+                    <button id="closeQuizResults" class="btn">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA MATERI - SMP KELAS 8 SEMESTER 2
+        const mathChapters = [
+            {
+                id: 1,
+                title: "Koordinat Kartesius 🗺️",
+                icon: "📍",
+                content: `
+                    <h3 class="section-subtitle">📜 Sejarah Lengkap</h3>
+                    <p>René Descartes (1596-1650), filsuf dan matematikawan Prancis, adalah penemu sistem koordinat. Saat ia sakit dan berbaring di tempat tidur, ia memperhatikan seekor lalat yang terbang di langit-langit kamarnya. Ia menyadari bahwa posisi lalat dapat dijelaskan dengan dua angka: jarak dari dinding kiri dan jarak dari dinding depan. Pemikiran ini melahirkan sistem koordinat Cartesian yang dipublikasikan tahun 1637 dalam bukunya "La Géométrie".</p>
+                    
+                    <h3 class="section-subtitle">🎯 Konsep Dasar</h3>
+                    <p>Sistem koordinat Kartesius menggunakan dua garis bilangan yang saling tegak lurus:</p>
+                    <ul>
+                        <li>Sumbu X (horizontal): menunjukkan posisi kiri-kanan</li>
+                        <li>Sumbu Y (vertikal): menunjukkan posisi atas-bawah</li>
+                        <li>Titik asal (origin): titik (0,0) di persimpangan kedua sumbu</li>
+                    </ul>
+                    
+                    <h3 class="section-subtitle">🧮 Rumus-Rumus Penting</h3>
+                    <div class="formula-box">
+                        1. Jarak Antara Dua Titik:<br>
+                        d = √[(x₂ - x₁)² + (y₂ - y₁)²]<br><br>
+                        
+                        2. Titik Tengah:<br>
+                        M = ((x₁ + x₂)/2, (y₁ + y₂)/2)<br><br>
+                        
+                        3. Luas Segitiga:<br>
+                        Luas = ½|(x₁y₂ + x₂y₃ + x₃y₁) - (y₁x₂ + y₂x₃ + y₃x₁)|
+                    </div>
+                    
+                    <h3 class="section-subtitle">📝 Contoh Detail</h3>
+                    <div class="example-box">
+                        <strong>Contoh 1: Menghitung Jarak</strong><br>
+                        Titik A(2,3) dan B(5, 7)<br>
+                        Δx = 5 - 2 = 3<br>
+                        Δy = 7 - 3 = 4<br>
+                        Jarak = √(3² + 4²) = √(9 + 16) = √25 = 5
+                    </div>
+                    
+                    <div class="exercise-box">
+                        <strong>Latihan Soal</strong><br>
+                        Diketahui segitiga ABC dengan A(0,0), B(6,0), C(0,8). Hitung:<br>
+                        a) Keliling segitiga<br>
+                        b) Luas segitiga<br>
+                        <em>Jawaban: a) 24 satuan, b) 24 satuan persegi</em>
+                    </div>
+                    
+                    <h3 class="section-subtitle">💡 Kenapa Materi Ini Penting?</h3>
+                    <p>Koordinat Kartesius adalah fondasi untuk pemetaan digital, game komputer, dan sistem GPS. Tanpa konsep ini, kita tidak bisa menentukan lokasi secara tepat di peta digital.</p>
+                    
+                    <h3 class="section-subtitle">⚠️ Kesalahan Umum Pemula</h3>
+                    <p>1. Tertukar antara sumbu X dan Y (ingat: X horizontal, Y vertikal)<br>
+                    2. Lupa bahwa titik asal adalah (0,0)<br>
+                    3. Salah menghitung jarak karena tidak menggunakan rumus Pythagoras dengan benar</p>
+                `,
+                questions: [
+                    "Apa yang ditemukan oleh René Descartes dan bagaimana inspirasi awalnya?",
+                    "Jelaskan perbedaan antara sumbu X dan sumbu Y dalam koordinat Kartesius!",
+                    "Bagaimana cara menghitung jarak antara titik (1,2) dan (4,6)?"
+                ],
+                quizQuestions: [
+                    {
+                        question: "Apa nama sistem koordinat yang ditemukan René Descartes?",
+                        options: ["Sistem Kartesius", "Sistem Polar", "Sistem Geometri", "Sistem Analitik"],
+                        correct: 0,
+                        explanation: "Sistem koordinat ini disebut Sistem Kartesius atau Cartesian Coordinate System"
+                    },
+                    {
+                        question: "Titik (0,0) dalam koordinat Kartesius disebut?",
+                        options: ["Titik asal", "Titik pusat", "Titik nol", "Titik awal"],
+                        correct: 0,
+                        explanation: "Titik (0,0) disebut titik asal (origin)"
+                    },
+                    {
+                        question: "Koordinat titik yang terletak 3 satuan ke kanan dan 4 satuan ke atas dari titik asal adalah?",
+                        options: ["(3,4)", "(4,3)", "(-3,4)", "(3,-4)"],
+                        correct: 0,
+                        explanation: "X positif ke kanan, Y positif ke atas"
+                    },
+                    {
+                        question: "Jarak antara titik (2,3) dan (5,7) adalah?",
+                        options: ["4", "5", "6", "7"],
+                        correct: 1,
+                        explanation: "√[(5-2)² + (7-3)²] = √(9+16) = √25 = 5"
+                    },
+                    {
+                        question: "Titik tengah antara (1,2) dan (5,8) adalah?",
+                        options: ["(3,5)", "(2,3)", "(4,6)", "(6,10)"],
+                        correct: 0,
+                        explanation: "((1+5)/2, (2+8)/2) = (6/2, 10/2) = (3,5)"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Relasi dan Fungsi 🔄",
+                icon: "🔄",
+                content: `
+                    <h3 class="section-subtitle">📜 Sejarah Lengkap</h3>
+                    <p>Konsep fungsi berkembang secara bertahap. Matematikawan Jerman Gottfried Wilhelm Leibniz (1646-1716) adalah orang pertama yang menggunakan kata "fungsi" pada tahun 1694. Namun, Leonhard Euler (1707-1783) yang mempopulerkan notasi f(x) pada tahun 1734 dalam bukunya "Introductio in analysin infinitorum".</p>
+                    
+                    <h3 class="section-subtitle">🎯 Konsep Dasar</h3>
+                    <p><strong>Relasi:</strong> Hubungan antara dua himpunan, bisa satu ke satu, satu ke banyak, atau banyak ke banyak.</p>
+                    <p><strong>Fungsi:</strong> Relasi khusus di mana setiap anggota domain dipasangkan dengan tepat satu anggota kodomain.</p>
+                    
+                    <h3 class="section-subtitle">📊 Jenis-Jenis Fungsi</h3>
+                    <ul>
+                        <li>Fungsi Injektif (Satu-satu): Setiap y hanya memiliki satu x</li>
+                        <li>Fungsi Surjektif (Kepada): Semua anggota kodomain terpakai</li>
+                        <li>Fungsi Bijektif: Gabungan injektif dan surjektif</li>
+                    </ul>
+                    
+                    <h3 class="section-subtitle">🧮 Rumus dan Notasi</h3>
+                    <div class="formula-box">
+                        Notasi: f: A → B<br>
+                        f(x) = rumus fungsi<br>
+                        Domain: himpunan nilai input<br>
+                        Kodomain: himpunan nilai output yang mungkin<br>
+                        Range: himpunan nilai output yang benar-benar dihasilkan
+                    </div>
+                    
+                    <h3 class="section-subtitle">📝 Contoh Detail</h3>
+                    <div class="example-box">
+                        <strong>Contoh 1: Menentukan nilai fungsi</strong><br>
+                        Diketahui f(x)= 3x² - 2x + 5<br>
+                        f(2) = 3(2)² - 2(2) + 5 = 12 - 4 + 5 = 13<br>
+                        f(-1) = 3(-1)² - 2(-1) + 5 = 3 + 2 + 5 = 10
+                    </div>
+                    
+                    <div class="exercise-box">
+                        <strong>Latihan Soal</strong><br>
+                        Diketahui f(x) = 2x - 3 dan g(x) = x² + 1. Tentukan:<br>
+                        a) (f ∘ g)(2)<br>
+                        b) (g ∘ f)(-1)<br>
+                        <em>Jawaban: a) 7, b) 26</em>
+                    </div>
+                    
+                    <h3 class="section-subtitle">💡 Kenapa Materi Ini Penting?</h3>
+                    <p>Fungsi adalah dasar dari pemrograman komputer dan analisis data. Setiap algoritma pada dasarnya adalah fungsi yang mengubah input menjadi output.</p>
+                    
+                    <h3 class="section-subtitle">⚠️ Kesalahan Umum Pemula</h3>
+                    <p>1. Menganggap semua relasi adalah fungsi<br>
+                    2. Tertukar antara domain dan range<br>
+                    3. Salah dalam komposisi fungsi (urutan operasi)</p>
+                `,
+                questions: [
+                    "Apa perbedaan utama antara relasi dan fungsi?",
+                    "Jelaskan apa yang dimaksud dengan fungsi injektif, surjektif, dan bijektif!",
+                    "Jika f(x) = 2x + 3, berapakah nilai dari f(5) dan f⁻¹(13)?"
+                ],
+                quizQuestions: [
+                    {
+                        question: "Apa perbedaan utama relasi dan fungsi?",
+                        options: [
+                            "Fungsi setiap input punya satu output, relasi bisa banyak",
+                            "Fungsi lebih kompleks dari relasi",
+                            "Relasi hanya untuk bilangan",
+                            "Tidak ada perbedaan"
+                        ],
+                        correct: 0,
+                        explanation: "Fungsi adalah relasi khusus dimana setiap anggota domain dipasangkan dengan tepat satu anggota kodomain"
+                    },
+                    {
+                        question: "Notasi f(x) pertama kali dipopulerkan oleh?",
+                        options: ["Euler", "Descartes", "Leibniz", "Newton"],
+                        correct: 0,
+                        explanation: "Leonhard Euler mempopulerkan notasi f(x) pada tahun 1734"
+                    },
+                    {
+                        question: "Jika f(x) = 2x + 3, maka f(5) = ?",
+                        options: ["10", "13", "15", "17"],
+                        correct: 1,
+                        explanation: "f(5) = 2(5) + 3 = 10 + 3 = 13"
+                    },
+                    {
+                        question: "Fungsi dimana setiap output hanya memiliki satu input disebut?",
+                        options: ["Injektif", "Surjektif", "Bijektif", "Linear"],
+                        correct: 0,
+                        explanation: "Fungsi injektif (satu-satu)"
+                    },
+                    {
+                        question: "Domain dari fungsi f(x) = 1/(x-2) adalah?",
+                        options: ["x ≠ 2", "x > 2", "x < 2", "Semua bilangan real"],
+                        correct: 0,
+                        explanation: "Penyebut tidak boleh nol, jadi x ≠ 2"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Persamaan Garis Lurus 📈",
+                icon: "📈",
+                content: `
+                    <h3 class="section-subtitle">📜 Sejarah Lengkap</h3>
+                    <p>Konsep garis lurus telah dipelajari sejak zaman Euclid (300 SM) dalam bukunya "Elements". Namun, persamaan garis dalam bentuk aljabar baru dikembangkan oleh René Descartes (1596-1650) melalui sistem koordinatnya.</p>
+                    
+                    <h3 class="section-subtitle">🎯 Konsep Dasar</h3>
+                    <p>Garis lurus dapat direpresentasikan dalam beberapa bentuk:</p>
+                    <ul>
+                        <li>Bentuk Eksplisit: y = mx + c</li>
+                        <li>Bentuk Implisit: ax + by + c = 0</li>
+                        <li>Bentuk Titik-Gradien: y - y₁ = m(x - x₁)</li>
+                    </ul>
+                    
+                    <h3 class="section-subtitle">📐 Gradien (Kemiringan)</h3>
+                    <div class="formula-box">
+                        m = (y₂ - y₁)/(x₂ - x₁)<br>
+                        m = tan θ (θ = sudut terhadap sumbu X positif)
+                    </div>
+                    
+                    <h3 class="section-subtitle">🤝 Hubungan Dua Garis</h3>
+                    <ul>
+                        <li>Sejajar: m₁ = m₂</li>
+                        <li>Tegak Lurus: m₁ × m₂ = -1</li>
+                        <li>Berimpit: semua koefisien sebanding</li>
+                        <li>Berpotongan: gradien tidak sama</li>
+                    </ul>
+                    
+                    <h3 class="section-subtitle">📝 Contoh Detail</h3>
+                    <div class="example-box">
+                        <strong>Contoh 1: Menentukan persamaan garis</strong><br>
+                        Melalui titik (2, 3) dengan gradien 4<br>
+                        y - 3 = 4(x - 2)<br>
+                        y - 3 = 4x - 8<br>
+                        y = 4x - 5
+                    </div>
+                    
+                    <div class="exercise-box">
+                        <strong>Latihan Soal</strong><br>
+                        Diketahui garis g: 2x - 3y + 6 = 0. Tentukan:<br>
+                        a) Gradien garis g<br>
+                        b) Persamaan garis yang sejajar dengan g melalui (1, -2)<br>
+                        <em>Jawaban: a) 2/3, b) 2x - 3y - 8 = 0</em>
+                    </div>
+                    
+                    <h3 class="section-subtitle">💡 Kenapa Materi Ini Penting?</h3>
+                    <p>Persamaan garis digunakan dalam ekonomi (grafik supply-demand), fisika (gerak lurus), dan desain grafis (garis dan bentuk).</p>
+                    
+                    <h3 class="section-subtitle">⚠️ Kesalahan Umum Pemula</h3>
+                    <p>1. Tertukar rumus gradien (Δy/Δx vs Δx/Δy)<br>
+                    2. Lupa bahwa garis tegak lurus memiliki gradien negatif reciprokal<br>
+                    3. Salah menentukan titik potong sumbu</p>
+                `,
+                questions: [
+                    "Apa yang dimaksud dengan gradien dan bagaimana cara menghitungnya?",
+                    "Bagaimana hubungan antara dua garis yang sejajar dan yang tegak lurus?",
+                    "Tentukan persamaan garis yang melalui titik (1,2) dan (3,8)!"
+                ],
+                quizQuestions: [
+                    {
+                        question: "Bentuk umum persamaan garis lurus adalah?",
+                        options: ["y = mx + c", "ax + by = c", "y = ax² + bx + c", "x/a + y/b = 1"],
+                        correct: 0,
+                        explanation: "Bentuk eksplisit: y = mx + c"
+                    },
+                    {
+                        question: "Gradien garis yang melalui titik (1,2) dan (3,8) adalah?",
+                        options: ["2", "3", "4", "5"],
+                        correct: 1,
+                        explanation: "m = (8-2)/(3-1) = 6/2 = 3"
+                    },
+                    {
+                        question: "Dua garis dikatakan sejajar jika?",
+                        options: ["Gradien sama", "Gradien berbeda", "Gradien berlawanan", "Tidak berpotongan"],
+                        correct: 0,
+                        explanation: "Dua garis sejajar memiliki gradien yang sama"
+                    },
+                    {
+                        question: "Gradien garis 2x - 3y + 6 = 0 adalah?",
+                        options: ["2/3", "3/2", "-2/3", "-3/2"],
+                        correct: 0,
+                        explanation: "Ubah ke y = (2/3)x + 2, jadi m = 2/3"
+                    },
+                    {
+                        question: "Persamaan garis melalui (2,3) dengan gradien 4 adalah?",
+                        options: ["y = 4x - 5", "y = 4x + 5", "y = 4x - 11", "y = 4x + 11"],
+                        correct: 0,
+                        explanation: "y - 3 = 4(x - 2) → y = 4x - 5"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Statistika 📊",
+                icon: "📊",
+                content: `
+                    <h3 class="section-subtitle">📜 Sejarah Lengkap</h3>
+                    <p>Kata "statistik" berasal dari bahasa Latin "status" yang berarti "negara". Awalnya, statistik adalah ilmu tentang negara yang mengumpulkan data kependudukan, pajak, dan sumber daya. John Graunt (1620-1674) adalah orang pertama yang menganalisis data kematian secara sistematis di London.</p>
+                    
+                    <h3 class="section-subtitle">📈 Ukuran Pemusatan Data</h3>
+                    <div class="formula-box">
+                        1. Mean (Rata-rata):<br>
+                        x̄ = (Σxᵢ)/n (data tunggal)<br>
+                        x̄ = (Σfᵢxᵢ)/Σfᵢ (data kelompok)<br><br>
+                        
+                        2. Median (Nilai Tengah):<br>
+                        · Data ganjil: nilai tengah setelah diurutkan<br>
+                        · Data genap: rata-rata dua nilai tengah<br><br>
+                        
+                        3. Modus (Nilai Paling Sering Muncul):<br>
+                        · Data tunggal: nilai dengan frekuensi tertinggi
+                    </div>
+                    
+                    <h3 class="section-subtitle">📉 Ukuran Penyebaran Data</h3>
+                    <ul>
+                        <li>Jangkauan (Range): R = x_max - x_min</li>
+                        <li>Simpangan Rata-rata: SR = Σ|xᵢ - x̄|/n</li>
+                        <li>Varians: s² = Σ(xᵢ - x̄)²/n</li>
+                        <li>Simpangan Baku: s = √s²</li>
+                    </ul>
+                    
+                    <h3 class="section-subtitle">📝 Contoh Detail</h3>
+                    <div class="example-box">
+                        <strong>Contoh 1: Data Tunggal</strong><br>
+                        Data: 7, 5, 8, 6, 7, 9, 5<br>
+                        Urutkan: 5, 5, 6, 7, 7, 8, 9<br>
+                        Mean = (5+5+6+7+7+8+9)/7 = 47/7 ≈ 6.71<br>
+                        Median = data ke-4 = 7<br>
+                        Modus = 5 dan 7 (bimodal)
+                    </div>
+                    
+                    <div class="exercise-box">
+                        <strong>Latihan Soal</strong><br>
+                        Nilai ulangan 10 siswa: 7, 8, 6, 5, 9, 7, 8, 6, 7, 8. Hitung:<br>
+                        a) Mean, median, modus<br>
+                        b) Simpangan baku<br>
+                        <em>Jawaban: a) Mean=7.1, Median=7, Modus=7&8, b) s≈1.14</em>
+                    </div>
+                    
+                    <h3 class="section-subtitle">💡 Kenapa Materi Ini Penting?</h3>
+                    <p>Statistika adalah dasar ilmu data science yang digunakan di semua bidang: kesehatan (analisis penyakit), bisnis (riset pasar), dan sosial (survei pendapat).</p>
+                    
+                    <h3 class="section-subtitle">⚠️ Kesalahan Umum Pemula</h3>
+                    <p>1. Tidak mengurutkan data sebelum mencari median<br>
+                    2. Keliru menghitung mean untuk data kelompok<br>
+                    3. Mengabaikan data outlier yang mempengaruhi hasil</p>
+                `,
+                questions: [
+                    "Apa perbedaan antara mean, median, dan modus?",
+                    "Mengapa data perlu diurutkan sebelum mencari median?",
+                    "Hitung mean dari data: 5, 7, 8, 10, 12, 15, 20"
+                ],
+                quizQuestions: [
+                    {
+                        question: "Nilai rata-rata disebut juga?",
+                        options: ["Mean", "Median", "Modus", "Range"],
+                        correct: 0,
+                        explanation: "Mean adalah nilai rata-rata"
+                    },
+                    {
+                        question: "Nilai tengah dari data yang telah diurutkan disebut?",
+                        options: ["Median", "Mean", "Modus", "Varians"],
+                        correct: 0,
+                        explanation: "Median adalah nilai tengah"
+                    },
+                    {
+                        question: "Nilai yang paling sering muncul disebut?",
+                        options: ["Modus", "Mean", "Median", "Standar Deviasi"],
+                        correct: 0,
+                        explanation: "Modus adalah nilai paling sering muncul"
+                    },
+                    {
+                        question: "Data: 5, 7, 8, 10, 12. Mediannya adalah?",
+                        options: ["8", "7", "10", "8.4"],
+                        correct: 0,
+                        explanation: "Data sudah urut, nilai tengah adalah 8"
+                    },
+                    {
+                        question: "Range dari data: 3, 5, 7, 9, 11 adalah?",
+                        options: ["8", "7", "9", "6"],
+                        correct: 0,
+                        explanation: "Range = 11 - 3 = 8"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Pola Bilangan 🔢",
+                icon: "🔢",
+                content: `
+                    <h3 class="section-subtitle">📜 Sejarah Lengkap</h3>
+                    <p>Pola bilangan telah dipelajari sejak peradaban kuno. Pythagoras (570-495 SM) dan murid-muridnya mempelajari bilangan segitiga, persegi, dan pentagonal. Bilangan Fibonacci sebenarnya telah dikenal di India sebelum Leonardo Fibonacci (1170-1250) memperkenalkannya ke Eropa melalui bukunya "Liber Abaci" (1202).</p>
+                    
+                    <h3 class="section-subtitle">📐 Jenis-Jenis Pola Bilangan</h3>
+                    <div class="formula-box">
+                        1. Barisan Aritmatika: Selisih tetap (beda = b)<br>
+                        Uₙ = a + (n-1)b<br>
+                        Sₙ = n/2 × (2a + (n-1)b)<br><br>
+                        
+                        2. Barisan Geometri: Rasio tetap (rasio = r)<br>
+                        Uₙ = a × rⁿ⁻¹<br>
+                        Sₙ = a(rⁿ - 1)/(r - 1) untuk r ≠ 1<br><br>
+                        
+                        3. Pola Khusus:<br>
+                        · Bilangan persegi: Uₙ = n²<br>
+                        · Bilangan segitiga: Uₙ = n(n+1)/2<br>
+                        · Bilangan Fibonacci: Uₙ = Uₙ₋₁ + Uₙ₋₂
+                    </div>
+                    
+                    <h3 class="section-subtitle">📝 Contoh Detail</h3>
+                    <div class="example-box">
+                        <strong>Contoh 1: Barisan Aritmatika</strong><br>
+                        Barisan: 3, 7, 11, 15, ...<br>
+                        a = 3, b = 4<br>
+                        U₁₀ = 3 + (10-1)×4 = 3 + 36 = 39<br>
+                        S₁₀ = 10/2 × (2×3 + 9×4) = 5 × 42 = 210
+                    </div>
+                    
+                    <div class="exercise-box">
+                        <strong>Latihan Soal</strong><br>
+                        Dalam suatu barisan aritmatika, suku ke-5 adalah 17 dan suku ke-9 adalah 33. Tentukan:<br>
+                        a) Suku pertama dan beda<br>
+                        b) Suku ke-20<br>
+                        <em>Jawaban: a) a=1, b=4, b) U₂₀=77</em>
+                    </div>
+                    
+                    <h3 class="section-subtitle">💡 Kenapa Materi Ini Penting?</h3>
+                    <p>Pola bilangan digunakan dalam kriptografi (keamanan data), algoritma komputer, dan prediksi pertumbuhan populasi atau keuangan.</p>
+                    
+                    <h3 class="section-subtitle">⚠️ Kesalahan Umum Pemula</h3>
+                    <p>1. Tertukar antara barisan aritmatika dan geometri<br>
+                    2. Salah menghitung suku ke-n karena kesalahan indeks (n-1)<br>
+                    3. Lupa membedakan antara suku dan jumlah suku</p>
+                `,
+                questions: [
+                    "Apa perbedaan antara barisan aritmatika dan geometri?",
+                    "Bagaimana cara menentukan suku ke-n dari barisan aritmatika?",
+                    "Tentukan 5 suku pertama dari barisan Fibonacci!"
+                ],
+                quizQuestions: [
+                    {
+                        question: "Barisan dengan selisih tetap disebut?",
+                        options: ["Aritmatika", "Geometri", "Fibonacci", "Harmonik"],
+                        correct: 0,
+                        explanation: "Barisan aritmatika memiliki selisih tetap"
+                    },
+                    {
+                        question: "Rumus suku ke-n barisan aritmatika adalah?",
+                        options: ["Uₙ = a + (n-1)b", "Uₙ = a × rⁿ⁻¹", "Uₙ = n²", "Uₙ = Uₙ₋₁ + Uₙ₋₂"],
+                        correct: 0,
+                        explanation: "Uₙ = a + (n-1)b untuk barisan aritmatika"
+                    },
+                    {
+                        question: "Barisan: 2, 4, 8, 16, ... adalah barisan?",
+                        options: ["Geometri", "Aritmatika", "Fibonacci", "Persegi"],
+                        correct: 0,
+                        explanation: "Rasio tetap (×2) adalah barisan geometri"
+                    },
+                    {
+                        question: "Suku ke-10 dari barisan aritmatika: 3, 7, 11, 15, ... adalah?",
+                        options: ["39", "40", "41", "42"],
+                        correct: 0,
+                        explanation: "a=3, b=4, U₁₀ = 3 + 9×4 = 39"
+                    },
+                    {
+                        question: "5 suku pertama Fibonacci adalah?",
+                        options: ["1,1,2,3,5", "1,2,3,5,8", "0,1,1,2,3", "2,3,5,8,13"],
+                        correct: 0,
+                        explanation: "Fibonacci: 1, 1, 2, 3, 5, ..."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "Lingkaran ⭕",
+                icon: "⭕",
+                content: `
+                    <h3 class="section-subtitle">📜 Sejarah Lengkap</h3>
+                    <p>Lingkaran telah dipelajari sejak zaman kuno. Bangsa Mesir (1650 SM) menggunakan π ≈ 3.1605. Archimedes (287-212 SM) menghitung π dengan sangat akurat menggunakan metode poligon. Zu Chongzhi (429-500 M) menghitung π ≈ 355/113 yang akurat sampai 6 desimal.</p>
+                    
+                    <h3 class="section-subtitle">🎯 Unsur-Unsur Lingkaran</h3>
+                    <ul>
+                        <li>Jari-jari (r): jarak dari pusat ke titik pada lingkaran</li>
+                        <li>Diameter (d): jarak terpanjang melalui pusat, d = 2r</li>
+                        <li>Tali busur: ruas garis yang menghubungkan dua titik pada lingkaran</li>
+                        <li>Busur: bagian dari keliling lingkaran</li>
+                        <li>Juring: daerah yang dibatasi dua jari-jari dan busur</li>
+                    </ul>
+                    
+                    <h3 class="section-subtitle">🧮 Rumus-Rumus Penting</h3>
+                    <div class="formula-box">
+                        1. Keliling: K = 2πr = πd<br>
+                        2. Luas: L = πr²<br>
+                        3. Panjang busur: PB = (θ/360°) × 2πr<br>
+                        4. Luas juring: LJ = (θ/360°) × πr²<br>
+                        5. Sudut pusat = 2 × sudut keliling
+                    </div>
+                    
+                    <h3 class="section-subtitle">📝 Contoh Detail</h3>
+                    <div class="example-box">
+                        <strong>Contoh 1: Keliling dan luas</strong><br>
+                        Lingkaran dengan r = 14 cm<br>
+                        K = 2 × (22/7) × 14 = 88 cm<br>
+                        L = (22/7) × 14² = 616 cm²
+                    </div>
+                    
+                    <div class="exercise-box">
+                        <strong>Latihan Soal</strong><br>
+                        Sebuah lingkaran memiliki keliling 88 cm. Tentukan:<br>
+                        a) Jari-jari lingkaran<br>
+                        b) Luas lingkaran<br>
+                        <em>Jawaban: a) 14 cm, b) 616 cm²</em>
+                    </div>
+                    
+                    <h3 class="section-subtitle">💡 Kenapa Materi Ini Penting?</h3>
+                    <p>Lingkaran adalah bentuk fundamental dalam desain mesin (roda, gear), arsitektur (kubah, lengkungan), dan astronomi (orbit planet).</p>
+                    
+                    <h3 class="section-subtitle">⚠️ Kesalahan Umum Pemula</h3>
+                    <p>1. Tertukar rumus keliling (2πr) dan luas (πr²)<br>
+                    2. Salah menggunakan nilai π (22/7 vs 3.14)<br>
+                    3. Lupa mengkonversi satuan yang konsisten</p>
+                `,
+                questions: [
+                    "Apa hubungan antara jari-jari dan diameter lingkaran?",
+                    "Bagaimana cara menghitung luas juring lingkaran?",
+                    "Jika diameter lingkaran adalah 28 cm, berapakah kelilingnya? (gunakan π = 22/7)"
+                ],
+                quizQuestions: [
+                    {
+                        question: "Hubungan diameter dan jari-jari adalah?",
+                        options: ["d = 2r", "r = 2d", "d = πr", "r = d/π"],
+                        correct: 0,
+                        explanation: "Diameter = 2 × jari-jari"
+                    },
+                    {
+                        question: "Rumus keliling lingkaran adalah?",
+                        options: ["K = 2πr", "K = πr²", "K = 4πr", "K = πd/2"],
+                        correct: 0,
+                        explanation: "Keliling = 2 × π × jari-jari"
+                    },
+                    {
+                        question: "Rumus luas lingkaran adalah?",
+                        options: ["L = πr²", "L = 2πr", "L = πd", "L = 4πr²"],
+                        correct: 0,
+                        explanation: "Luas = π × jari-jari²"
+                    },
+                    {
+                        question: "Jika r = 14 cm, keliling lingkaran (π=22/7) adalah?",
+                        options: ["88 cm", "44 cm", "616 cm²", "154 cm²"],
+                        correct: 0,
+                        explanation: "K = 2 × (22/7) × 14 = 88 cm"
+                    },
+                    {
+                        question: "Luas lingkaran dengan r = 7 cm (π=22/7) adalah?",
+                        options: ["154 cm²", "44 cm", "88 cm", "308 cm²"],
+                        correct: 0,
+                        explanation: "L = (22/7) × 7² = 154 cm²"
+                    }
+                ]
+            },
+            {
+                id: 7,
+                title: "Garis Singgung Lingkaran 📏",
+                icon: "📏",
+                content: `
+                    <h3 class="section-subtitle">📜 Sejarah Lengkap</h3>
+                    <p>Konsep garis singgung telah dipelajari sejak zaman Yunani kuno. Euclid (300 SM) mendefinisikan garis singgung sebagai "garis yang menyentuh lingkaran di satu titik". Apollonius of Perga (200 SM) mempelajari garis singgung pada irisan kerucut.</p>
+                    
+                    <h3 class="section-subtitle">🎯 Sifat-Sifat Penting</h3>
+                    <ul>
+                        <li>Garis singgung tegak lurus terhadap jari-jari di titik singgung</li>
+                        <li>Panjang garis singgung dari titik di luar lingkaran sama</li>
+                        <li>Dua garis singgung dari titik luar membentuk segitiga sama kaki dengan garis pusat</li>
+                    </ul>
+                    
+                    <h3 class="section-subtitle">🧮 Rumus-Rumus Penting</h3>
+                    <div class="formula-box">
+                        1. Panjang garis singgung dari titik P di luar:<br>
+                        PS = √(OP² - r²)<br>
+                        dimana O = pusat lingkaran, r = jari-jari<br><br>
+                        
+                        2. Garis singgung persekutuan luar dua lingkaran:<br>
+                        d = √(p² - (R - r)²)<br>
+                        dimana p = jarak pusat, R > r<br><br>
+                        
+                        3. Garis singgung persekutuan dalam:<br>
+                        d = √(p² - (R + r)²)
+                    </div>
+                    
+                    <h3 class="section-subtitle">📝 Contoh Detail</h3>
+                    <div class="example-box">
+                        <strong>Contoh 1: Panjang garis singgung</strong><br>
+                        Lingkaran r = 8 cm, titik P berjarak 17 cm dari pusat<br>
+                        PS = √(17² - 8²) = √(289 - 64) = √225 = 15 cm
+                    </div>
+                    
+                    <div class="exercise-box">
+                        <strong>Latihan Soal</strong><br>
+                        Dari titik P di luar lingkaran yang berjarak 25 cm dari pusat, ditarik garis singgung PA dan PB. Jika jari-jari lingkaran 7 cm, tentukan:<br>
+                        a) Panjang garis singgung<br>
+                        <em>Jawaban: a) 24 cm</em>
+                    </div>
+                    
+                    <h3 class="section-subtitle">💡 Kenapa Materi Ini Penting?</h3>
+                    <p>Garis singgung digunakan dalam desain teknis (roda gigi), optik (lensa), dan navigasi (jalur terpendek menuju lingkaran).</p>
+                    
+                    <h3 class="section-subtitle">⚠️ Kesalahan Umum Pemula</h3>
+                    <p>1. Lupa bahwa garis singgung tegak lurus dengan jari-jari<br>
+                    2. Salah menggunakan teorema Pythagoras untuk menghitung panjang garis singgung<br>
+                    3. Tertukar antara garis singgung persekutuan dalam dan luar</p>
+                `,
+                questions: [
+                    "Apa hubungan antara garis singgung dan jari-jari di titik singgung?",
+                    "Bagaimana cara menghitung panjang garis singgung dari titik di luar lingkaran?",
+                    "Jika jari-jari lingkaran 5 cm dan jarak titik P dari pusat 13 cm, berapakah panjang garis singgung?"
+                ],
+                quizQuestions: [
+                    {
+                        question: "Garis singgung lingkaran bersifat?",
+                        options: ["Tegak lurus jari-jari di titik singgung", "Sejajar dengan jari-jari", "Membentuk sudut 45°", "Tidak ada hubungan dengan jari-jari"],
+                        correct: 0,
+                        explanation: "Garis singgung tegak lurus dengan jari-jari di titik singgung"
+                    },
+                    {
+                        question: "Rumus panjang garis singgung dari titik di luar lingkaran adalah?",
+                        options: ["√(OP² - r²)", "OP + r", "OP - r", "√(OP² + r²)"],
+                        correct: 0,
+                        explanation: "PS = √(jarak pusat ke titik)² - (jari-jari)²"
+                    },
+                    {
+                        question: "Jika r = 5 cm dan jarak titik P dari pusat = 13 cm, panjang garis singgung adalah?",
+                        options: ["12 cm", "13 cm", "5 cm", "8 cm"],
+                        correct: 0,
+                        explanation: "√(13² - 5²) = √(169 - 25) = √144 = 12 cm"
+                    },
+                    {
+                        question: "Dari satu titik di luar lingkaran dapat ditarik berapa garis singgung?",
+                        options: ["2", "1", "Tak terhingga", "0"],
+                        correct: 0,
+                        explanation: "Dari titik di luar lingkaran dapat ditarik 2 garis singgung"
+                    },
+                    {
+                        question: "Dua garis singgung dari titik yang sama ke lingkaran memiliki panjang yang?",
+                        options: ["Sama", "Berbeda", "Bergantung sudut", "Tidak tentu"],
+                        correct: 0,
+                        explanation: "Panjangnya sama"
+                    }
+                ]
+            },
+            {
+                id: 8,
+                title: "Logaritma 🧮",
+                icon: "🧮",
+                content: `
+                    <h3 class="section-subtitle">📜 Sejarah Lengkap</h3>
+                    <p>John Napier (1550-1617), bangsawan Skotlandia, menciptakan logaritma karena frustrasi dengan perhitungan rumit dalam astronomi. Pada tahun 1614, ia menerbitkan "Mirifici Logarithmorum Canonis Descriptio" yang menjelaskan logaritma. Henry Briggs (1561-1630) mengembangkan logaritma basis 10 (logaritma biasa).</p>
+                    
+                    <h3 class="section-subtitle">🎯 Definisi Dasar</h3>
+                    <p>Jika aᶜ = b, maka ᵃlog b = c<br>
+                    dengan a > 0, a ≠ 1, b > 0</p>
+                    
+                    <h3 class="section-subtitle">📊 Sifat-Sifat Logaritma</h3>
+                    <div class="formula-box">
+                        1. ᵃlog (b × c) = ᵃlog b + ᵃlog c<br>
+                        2. ᵃlog (b/c) = ᵃlog b - ᵃlog c<br>
+                        3. ᵃlog bᶜ = c × ᵃlog b<br>
+                        4. ᵃlog a = 1<br>
+                        5. ᵃlog 1 = 0<br>
+                        6. ᵃlog b = ᶜlog b / ᶜlog a (perubahan basis)<br>
+                        7. aᵃlog ᵇ = b (sifat invers)
+                    </div>
+                    
+                    <h3 class="section-subtitle">📝 Contoh Detail</h3>
+                    <div class="example-box">
+                        <strong>Contoh 1: Menghitung nilai logaritma</strong><br>
+                        ²log 8 = 3 karena 2³ = 8<br>
+                        ¹⁰log 1000 = 3 karena 10³ = 1000<br><br>
+                        
+                        <strong>Contoh 2: Menggunakan sifat logaritma</strong><br>
+                        ²log 16 + ²log 4 - ²log 2<br>
+                        = ²log(16×4÷2) = ²log 32 = 5
+                    </div>
+                    
+                    <div class="exercise-box">
+                        <strong>Latihan Soal</strong><br>
+                        Diketahui ²log 3 = a dan ²log 5 = b. Nyatakan dalam a dan b:<br>
+                        a) ²log 45<br>
+                        b) ²log 0.6<br>
+                        <em>Jawaban: a) 2a+b, b) a-b</em>
+                    </div>
+                    
+                    <h3 class="section-subtitle">💡 Kenapa Materi Ini Penting?</h3>
+                    <p>Logaritma digunakan dalam skala pengukuran seperti Richter (gempa), pH (keasaman), desibel (suara), dan dalam algoritma komputer untuk efisiensi perhitungan.</p>
+                    
+                    <h3 class="section-subtitle">⚠️ Kesalahan Umum Pemula</h3>
+                    <p>1. Tidak memeriksa syarat basis (a>0, a≠1) dan numerus (b>0)<br>
+                    2. Salah menerapkan sifat logaritma (terutama perkalian/pembagian)<br>
+                    3. Lupa bahwa logaritma adalah kebalikan dari eksponen</p>
+                `,
+                questions: [
+                    "Apa definisi dari logaritma? Berikan contoh!",
+                    "Sebutkan 3 sifat utama logaritma dan berikan contoh penerapannya!",
+                    "Hitung nilai dari: ²log 32 + ²log 2 - ²log 8"
+                ],
+                quizQuestions: [
+                    {
+                        question: "Jika 2³ = 8, maka ²log 8 = ?",
+                        options: ["3", "2", "8", "1"],
+                        correct: 0,
+                        explanation: "²log 8 = 3 karena 2³ = 8"
+                    },
+                    {
+                        question: "Sifat logaritma: ᵃlog (b × c) = ?",
+                        options: ["ᵃlog b + ᵃlog c", "ᵃlog b - ᵃlog c", "c × ᵃlog b", "ᵃlog b / ᵃlog c"],
+                        correct: 0,
+                        explanation: "Logaritma perkalian = penjumlahan logaritma"
+                    },
+                    {
+                        question: "Nilai dari ¹⁰log 100 adalah?",
+                        options: ["2", "10", "1", "0"],
+                        correct: 0,
+                        explanation: "10² = 100, jadi ¹⁰log 100 = 2"
+                    },
+                    {
+                        question: "²log 1 = ?",
+                        options: ["0", "1", "2", "Tidak terdefinisi"],
+                        correct: 0,
+                        explanation: "ᵃlog 1 = 0 untuk semua a > 0, a ≠ 1"
+                    },
+                    {
+                        question: "²log 16 + ²log 4 - ²log 2 = ?",
+                        options: ["5", "4", "3", "6"],
+                        correct: 0,
+                        explanation: "²log(16×4÷2) = ²log 32 = 5"
+                    }
+                ]
+            }
+        ];
+
+        // PESAN KELULUSAN BERAGAM
+        const completionMessages = [
+            { emoji: "🎉", title: "Hebat!", message: "Kamu berhasil menyelesaikan bab ini! Pemahamanmu semakin dalam. Lanjutkan ke bab berikutnya untuk menguasai lebih banyak konsep matematika!" },
+            { emoji: "🚀", title: "Luar Biasa!", message: "Bab ini sudah kamu taklukkan! Setiap langkah kecil membawamu lebih dekat ke penguasaan matematika yang lebih baik. Pertahankan semangat belajarmu!" },
+            { emoji: "🌟", title: "Mantap!", message: "Satu bab lagi berhasil diselesaikan! Ingat, konsistensi adalah kunci. Kamu sudah membuktikan bisa melalui materi yang menantang ini." },
+            { emoji: "💪", title: "Keren!", message: "Kamu baru saja menyelesaikan bab yang cukup menantang. Proses belajar memang tidak selalu mudah, tapi hasilnya akan sepadan. Teruskan!" },
+            { emoji: "🧠", title: "Pintar!", message: "Otakmu bekerja dengan baik hari ini! Dengan menyelesaikan bab ini, kamu telah membangun fondasi yang kuat untuk konsep matematika berikutnya." },
+            { emoji: "🔥", title: "Streak Bertambah!", message: "Belajarmu hari ini tidak hanya menyelesaikan bab, tapi juga menjaga streak belajarmu. Konsistensi seperti ini yang akan membawamu sukses!" },
+            { emoji: "📚", title: "Langkah Berharga!", message: "Setiap bab yang selesai adalah pencapaian nyata. Kamu semakin dekat dengan pemahaman matematika yang komprehensif. Terus maju!" },
+            { emoji: "🎯", title: "Tepat Sasaran!", message: "Pemahamanmu tentang bab ini sudah tepat! Gunakan metode active recall dan blurting yang sudah kamu praktikkan untuk bab-bab selanjutnya." }
+        ];
+
+        // PESAN MOTIVASI UNTUK QUIZ
+        const motivationMessages = [
+            { min: 90, emoji: "🏆", message: "Luar biasa! Nilaimu hampir sempurna. Kamu benar-benar menguasai materi ini!" },
+            { min: 80, emoji: "🎯", message: "Bagus sekali! Pemahamanmu tentang materi ini sangat baik. Pertahankan!" },
+            { min: 70, emoji: "✨", message: "Sudah baik! Masih ada sedikit yang perlu dipelajari lagi, tapi progressmu bagus." },
+            { min: 60, emoji: "💪", message: "Cukup baik! Review lagi materi yang masih kurang. Kamu pasti bisa lebih baik!" },
+            { min: 50, emoji: "📚", message: "Perlu belajar lagi. Jangan menyerah, coba pelajari bab ini sekali lagi." },
+            { min: 0, emoji: "🌟", message: "Jangan patah semangat! Setiap kesalahan adalah kesempatan untuk belajar lebih baik." }
+        ];
+
+        // Kredensial Admin (TIDAK BOLEH DITAMPILKAN DI UI)
+        const ADMIN_CREDENTIALS = {
+            email: "mhzfanz@yahoo.com",
+            password: "Fauzan123"
+        };
+
+        // STATE APLIKASI
+        let currentUser = null;
+        let currentChapter = null;
+        let isAdminMode = false;
+        let usersData = {};
+        
+        // STATE QUIZ
+        let currentQuiz = null;
+        let quizTimer = null;
+        let quizTimeLeft = 0;
+        let quizAnswers = [];
+        let currentQuestionIndex = 0;
+        let quizQuestions = [];
+        let quizDuration = 0;
+        
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            setupEventListeners();
+            loadUsersData();
+        });
+        
+        function initApp() {
+            // Cek tema yang disimpan
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            setTheme(savedTheme);
+            
+            // Cek apakah ada user yang sudah login
+            const loggedInUser = localStorage.getItem('currentUser');
+            if (loggedInUser) {
+                try {
+                    currentUser = JSON.parse(loggedInUser);
+                    loadUserData(currentUser.username);
+                    showMainPage();
+                    
+                    // Cek apakah ini admin
+                    if (currentUser.username === 'admin' || isAdminMode) {
+                        document.getElementById('adminBtn').classList.remove('hidden');
+                    }
+                } catch (e) {
+                    console.error("Error loading user data:", e);
+                    showLoginPage();
+                }
+            } else {
+                showLoginPage();
+            }
+            
+            // Setup tema toggle
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.checked = savedTheme === 'dark';
+            themeToggle.addEventListener('change', function() {
+                setTheme(this.checked ? 'dark' : 'light');
+            });
+        }
+        
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        function setupEventListeners() {
+            // Tab login/register
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    document.getElementById(tabId + 'Tab').classList.add('active');
+                });
+            });
+            
+            // Form login
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('loginUsername').value.trim();
+                const password = document.getElementById('loginPassword').value;
+                
+                // Cek login admin tersembunyi
+                if (username === ADMIN_CREDENTIALS.email && password === ADMIN_CREDENTIALS.password) {
+                    loginAsAdmin();
+                    return;
+                }
+                
+                // Login user biasa
+                if (usersData[username] && usersData[username].password === password) {
+                    loginUser(username);
+                } else {
+                    alert('Username atau password salah!');
+                }
+            });
+            
+            // Form register
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('registerUsername').value.trim();
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    alert('Password tidak cocok!');
+                    return;
+                }
+                
+                if (username.length < 3) {
+                    alert('Username minimal 3 karakter!');
+                    return;
+                }
+                
+                if (password.length < 4) {
+                    alert('Password minimal 4 karakter!');
+                    return;
+                }
+                
+                if (usersData[username]) {
+                    alert('Username sudah terdaftar!');
+                    return;
+                }
+                
+                registerUser(username, password);
+            });
+            
+            // Tombol logout
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+            
+            // Tombol profil
+            document.getElementById('profileBtn').addEventListener('click', showProfilePage);
+            
+            // Tombol donasi
+            document.getElementById('donationBtn').addEventListener('click', showDonationPage);
+            
+            // Tombol admin
+            document.getElementById('adminBtn').addEventListener('click', showAdminPage);
+            
+            // Tombol kembali
+            document.getElementById('backBtn').addEventListener('click', showMainPage);
+            document.getElementById('backFromProfileBtn').addEventListener('click', showMainPage);
+            document.getElementById('backFromDonationBtn').addEventListener('click', showMainPage);
+            document.getElementById('backFromAdminBtn').addEventListener('click', showMainPage);
+            
+            // Tombol tandai selesai bab
+            document.getElementById('markCompleteBtn').addEventListener('click', markChapterComplete);
+            
+            // Tombol active recall
+            document.getElementById('checkRecallBtn').addEventListener('click', checkActiveRecall);
+            
+            // Tombol blurting
+            document.getElementById('saveBlurtingBtn').addEventListener('click', saveBlurting);
+            document.getElementById('viewBlurtingBtn').addEventListener('click', showPreviousBlurting);
+            
+            // Checklist selesai bab
+            document.querySelectorAll('#completionChecklist input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updateChapterProgress);
+            });
+            
+            // Modal
+            document.getElementById('closeCompletionModal').addEventListener('click', function() {
+                document.getElementById('completionModal').classList.remove('active');
+                showMainPage();
+            });
+            
+            document.getElementById('closeBlurtingModal').addEventListener('click', function() {
+                document.getElementById('blurtingModal').classList.remove('active');
+            });
+            
+            // Admin
+            document.getElementById('refreshUsersBtn').addEventListener('click', loadAdminUserList);
+            document.getElementById('resetAllBtn').addEventListener('click', resetAllProgress);
+            
+            // Admin login modal
+            document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('adminEmail').value;
+                const password = document.getElementById('adminPassword').value;
+                
+                if (email === ADMIN_CREDENTIALS.email && password === ADMIN_CREDENTIALS.password) {
+                    loginAsAdmin();
+                    document.getElementById('adminLoginModal').classList.remove('active');
+                } else {
+                    alert('Kredensial admin salah!');
+                }
+            });
+            
+            document.getElementById('closeAdminLoginModal').addEventListener('click', function() {
+                document.getElementById('adminLoginModal').classList.remove('active');
+            });
+            
+            // Quiz navigation
+            document.getElementById('prevQuestionBtn').addEventListener('click', showPrevQuestion);
+            document.getElementById('nextQuestionBtn').addEventListener('click', showNextQuestion);
+            document.getElementById('submitQuizBtn').addEventListener('click', submitQuiz);
+            document.getElementById('closeQuizResults').addEventListener('click', closeQuizResults);
+            document.getElementById('reviewQuizBtn').addEventListener('click', reviewQuiz);
+            
+            // Cek jika URL memiliki parameter admin (untuk akses tersembunyi)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('admin') === 'true') {
+                document.getElementById('adminLoginModal').classList.add('active');
+            }
+        }
+        
+        function loadUsersData() {
+            const saved = localStorage.getItem('mathUsersData');
+            if (saved) {
+                try {
+                    usersData = JSON.parse(saved);
+                } catch (e) {
+                    console.error("Error parsing users data:", e);
+                    usersData = {};
+                }
+            }
+        }
+        
+        function saveUsersData() {
+            localStorage.setItem('mathUsersData', JSON.stringify(usersData));
+        }
+        
+        function loadUserData(username) {
+            if (!usersData[username]) {
+                // Buat data baru untuk user
+                usersData[username] = {
+                    password: '', // Password hanya disimpan saat register
+                    chapters: {},
+                    streak: 0,
+                    lastLogin: null,
+                    premium: false,
+                    premiumSince: null,
+                    blurting: {},
+                    theme: 'light',
+                    activeRecall: {},
+                    quizScores: {}
+                };
+            }
+            
+            // Update streak
+            updateStreak(username);
+            
+            // Simpan perubahan
+            saveUsersData();
+        }
+        
+        function updateStreak(username) {
+            const user = usersData[username];
+            const today = new Date().toDateString();
+            const yesterday = new Date(Date.now() - 86400000).toDateString();
+            
+            if (!user.lastLogin) {
+                user.streak = 1;
+            } else if (user.lastLogin === today) {
+                // Sudah login hari ini, streak tidak berubah
+            } else if (user.lastLogin === yesterday) {
+                user.streak += 1;
+            } else {
+                // Jika bukan premium, reset streak
+                if (!user.premium) {
+                    user.streak = 1;
+                } else {
+                    // Premium: streak dibekukan, tidak reset
+                    // Tapi tetap hitung jika login berturut-turut
+                    const lastLoginDate = new Date(user.lastLogin);
+                    const todayDate = new Date();
+                    const diffDays = Math.floor((todayDate - lastLoginDate) / (1000 * 60 * 60 * 24));
+                    
+                    if (diffDays === 1) {
+                        user.streak += 1;
+                    }
+                    // Jika lebih dari 30 hari, reset meski premium
+                    else if (diffDays > 30) {
+                        user.streak = 1;
+                    }
+                }
+            }
+            
+            user.lastLogin = today;
+            saveUsersData();
+        }
+        
+        function registerUser(username, password) {
+            usersData[username] = {
+                password: password,
+                chapters: {},
+                streak: 0,
+                lastLogin: new Date().toDateString(),
+                premium: false,
+                premiumSince: null,
+                blurting: {},
+                theme: 'light',
+                activeRecall: {},
+                quizScores: {}
+            };
+            
+            saveUsersData();
+            loginUser(username);
+        }
+        
+        function loginUser(username) {
+            currentUser = {
+                username: username,
+                isAdmin: false
+            };
+            
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            loadUserData(username);
+            showMainPage();
+        }
+        
+        function loginAsAdmin() {
+            currentUser = {
+                username: 'admin',
+                isAdmin: true
+            };
+            
+            isAdminMode = true;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Buat data admin jika belum ada
+            if (!usersData['admin']) {
+                usersData['admin'] = {
+                    password: ADMIN_CREDENTIALS.password,
+                    chapters: {},
+                    streak: 0,
+                    lastLogin: new Date().toDateString(),
+                    premium: true,
+                    premiumSince: new Date().toISOString(),
+                    blurting: {},
+                    theme: 'light',
+                    activeRecall: {},
+                    quizScores: {}
+                };
+                saveUsersData();
+            }
+            
+            document.getElementById('adminBtn').classList.remove('hidden');
+            showMainPage();
+            alert('Berhasil login sebagai admin!');
+        }
+        
+        function logout() {
+            currentUser = null;
+            isAdminMode = false;
+            localStorage.removeItem('currentUser');
+            showLoginPage();
+        }
+        
+        // FUNGSI TAMPILAN HALAMAN
+        function showLoginPage() {
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('header').classList.add('hidden');
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('chapterPage').classList.add('hidden');
+            document.getElementById('profilePage').classList.add('hidden');
+            document.getElementById('donationPage').classList.add('hidden');
+            document.getElementById('adminPage').classList.add('hidden');
+            
+            // Reset form
+            document.getElementById('loginForm').reset();
+            document.getElementById('registerForm').reset();
+        }
+        
+        function showMainPage() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('header').classList.remove('hidden');
+            document.getElementById('mainPage').classList.remove('hidden');
+            document.getElementById('chapterPage').classList.add('hidden');
+            document.getElementById('profilePage').classList.add('hidden');
+            document.getElementById('donationPage').classList.add('hidden');
+            document.getElementById('adminPage').classList.add('hidden');
+            
+            loadChaptersGrid();
+            updateProfileInfo();
+        }
+        
+        function showChapterPage(chapterId) {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('chapterPage').classList.remove('hidden');
+            
+            currentChapter = mathChapters.find(ch => ch.id === chapterId);
+            
+            // Update UI bab
+            document.getElementById('chapterTitle').textContent = `${currentChapter.icon} ${currentChapter.title}`;
+            document.getElementById('chapterContent').innerHTML = currentChapter.content;
+            
+            // Load active recall questions
+            const recallContainer = document.getElementById('activeRecallQuestions');
+            recallContainer.innerHTML = '';
+            currentChapter.questions.forEach((question, index) => {
+                recallContainer.innerHTML += `
+                    <div class="form-group">
+                        <label class="form-label">${index + 1}. ${question}</label>
+                        <textarea id="recallAnswer${index}" class="form-input" rows="2" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                    </div>
+                `;
+            });
+            
+            // Reset checklist
+            document.querySelectorAll('#completionChecklist input[type="checkbox"]').forEach(cb => {
+                cb.checked = false;
+            });
+            
+            // Reset blurting text
+            document.getElementById('blurtingText').value = '';
+            
+            // Load progress bab
+            loadChapterProgress();
+        }
+        
+        function showProfilePage() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('profilePage').classList.remove('hidden');
+            
+            // Update info profil
+            const user = usersData[currentUser.username];
+            document.getElementById('profileUsername').textContent = currentUser.username;
+            document.getElementById('profileStreak').textContent = user.streak;
+            
+            const completedChapters = Object.values(user.chapters).filter(ch => ch.completed).length;
+            document.getElementById('profileChapters').textContent = `${completedChapters}/${mathChapters.length}`;
+            document.getElementById('profileStatus').textContent = user.premium ? "Premium" : "Reguler";
+            document.getElementById('profileStatus').className = `status-badge ${user.premium ? 'status-premium' : 'status-regular'}`;
+            
+            document.getElementById('streakValue').textContent = user.streak;
+            
+            // Update progress chart
+            updateProgressChart();
+            
+            // Update game access
+            const gameAccessDiv = document.getElementById('gameAccess');
+            if (user.premium) {
+                gameAccessDiv.innerHTML = `
+                    <div class="example-box">
+                        <p>🎮 Akses game edukasi terbuka!</p>
+                        <div class="method-actions mt-2">
+                            <button class="btn btn-success" onclick="alert('Fitur game akan segera tersedia!')">Mainkan Game Matematika</button>
+                            <button class="btn" onclick="alert('Fitur latihan tambahan akan segera tersedia!')">Latihan Tambahan</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                gameAccessDiv.innerHTML = `
+                    <div class="exercise-box">
+                        <p>🔒 Fitur game edukasi hanya tersedia untuk pengguna premium.</p>
+                        <p>Donasi untuk mendukung pengembangan platform dan dapatkan akses premium!</p>
+                        <button class="btn btn-warning mt-1" onclick="showDonationPage()">Lihat Info Donasi</button>
+                    </div>
+                `;
+            }
+        }
+        
+        function showDonationPage() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('donationPage').classList.remove('hidden');
+        }
+        
+        function showAdminPage() {
+            if (!currentUser.isAdmin && !isAdminMode) {
+                // Tampilkan modal login admin
+                document.getElementById('adminLoginModal').classList.add('active');
+                return;
+            }
+            
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('adminPage').classList.remove('hidden');
+            
+            loadAdminUserList();
+        }
+        
+        // FUNGSI BAB DAN PEMBELAJARAN
+        function loadChaptersGrid() {
+            const grid = document.getElementById('chapterGrid');
+            grid.innerHTML = '';
+            
+            const user = usersData[currentUser.username];
+            
+            mathChapters.forEach((chapter, index) => {
+                const chapterData = user.chapters[chapter.id] || { completed: false, progress: 0 };
+                const isLocked = index > 0 && !(user.chapters[mathChapters[index-1].id]?.completed);
+                
+                const card = document.createElement('div');
+                card.className = `chapter-card ${isLocked ? 'locked' : ''}`;
+                card.innerHTML = `
+                    <div class="chapter-number">BAB ${chapter.id}</div>
+                    <h3 class="chapter-title">${chapter.icon} ${chapter.title}</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${chapterData.progress}%"></div>
+                    </div>
+                    <div class="chapter-status">
+                        <span>${chapterData.completed ? '✅ Selesai' : '📚 Dalam Proses'}</span>
+                        ${isLocked ? '🔒' : '🔓'}
+                    </div>
+                `;
+                
+                if (!isLocked) {
+                    card.addEventListener('click', () => showChapterPage(chapter.id));
+                }
+                
+                grid.appendChild(card);
+            });
+        }
+        
+        function loadChapterProgress() {
+            const user = usersData[currentUser.username];
+            const chapterData = user.chapters[currentChapter.id] || { completed: false, progress: 0, blurting: '', recallAnswers: [] };
+            
+            // Update status badge
+            const badge = document.getElementById('chapterStatusBadge');
+            if (chapterData.completed) {
+                badge.textContent = '✅ Selesai';
+                badge.className = 'status-badge status-premium';
+                document.getElementById('markCompleteBtn').classList.add('hidden');
+            } else {
+                badge.textContent = '📚 Belum Selesai';
+                badge.className = 'status-badge status-regular';
+                document.getElementById('markCompleteBtn').classList.remove('hidden');
+            }
+            
+            // Update progress bar
+            const progress = chapterData.progress || 0;
+            document.getElementById('chapterProgressFill').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `${progress}% selesai`;
+            
+            // Load blurting sebelumnya jika ada
+            if (chapterData.blurting) {
+                document.getElementById('blurtingText').value = chapterData.blurting;
+            }
+            
+            // Load recall answers jika ada
+            if (chapterData.recallAnswers) {
+                chapterData.recallAnswers.forEach((answer, index) => {
+                    const textarea = document.getElementById(`recallAnswer${index}`);
+                    if (textarea) textarea.value = answer;
+                });
+            }
+            
+            // Update checklist berdasarkan progress
+            updateChecklistFromProgress(progress);
+        }
+        
+        function updateChecklistFromProgress(progress) {
+            const check1 = document.getElementById('check1');
+            const check2 = document.getElementById('check2');
+            const check3 = document.getElementById('check3');
+            const check4 = document.getElementById('check4');
+            
+            // Progress: 25% per checklist item
+            check1.checked = progress >= 25;
+            check2.checked = progress >= 50;
+            check3.checked = progress >= 75;
+            check4.checked = progress >= 100;
+        }
+        
+        function updateChapterProgress() {
+            const check1 = document.getElementById('check1').checked;
+            const check2 = document.getElementById('check2').checked;
+            const check3 = document.getElementById('check3').checked;
+            const check4 = document.getElementById('check4').checked;
+            
+            let progress = 0;
+            if (check1) progress += 25;
+            if (check2) progress += 25;
+            if (check3) progress += 25;
+            if (check4) progress += 25;
+            
+            // Update progress bar
+            document.getElementById('chapterProgressFill').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `${progress}% selesai`;
+            
+            // Simpan progress
+            const user = usersData[currentUser.username];
+            if (!user.chapters[currentChapter.id]) {
+                user.chapters[currentChapter.id] = { completed: false, progress: 0 };
+            }
+            
+            user.chapters[currentChapter.id].progress = progress;
+            saveUsersData();
+        }
+        
+        function checkActiveRecall() {
+            const user = usersData[currentUser.username];
+            if (!user.chapters[currentChapter.id]) {
+                user.chapters[currentChapter.id] = { completed: false, progress: 0, recallAnswers: [] };
+            }
+            
+            // Simpan jawaban
+            const recallAnswers = [];
+            currentChapter.questions.forEach((_, index) => {
+                const answer = document.getElementById(`recallAnswer${index}`).value;
+                recallAnswers.push(answer);
+            });
+            
+            user.chapters[currentChapter.id].recallAnswers = recallAnswers;
+            saveUsersData();
+            
+            // Update checklist
+            document.getElementById('check2').checked = true;
+            updateChapterProgress();
+            
+            alert('Jawaban Active Recall telah disimpan! Lanjutkan dengan Blurting Method untuk memperdalam pemahaman.');
+        }
+        
+        function saveBlurting() {
+            const blurtingText = document.getElementById('blurtingText').value.trim();
+            if (!blurtingText) {
+                alert('Silakan tulis blurting terlebih dahulu!');
+                return;
+            }
+            
+            const user = usersData[currentUser.username];
+            if (!user.chapters[currentChapter.id]) {
+                user.chapters[currentChapter.id] = { completed: false, progress: 0 };
+            }
+            
+            user.chapters[currentChapter.id].blurting = blurtingText;
+            user.chapters[currentChapter.id].blurtingDate = new Date().toISOString();
+            saveUsersData();
+            
+            // Update checklist
+            document.getElementById('check3').checked = true;
+            updateChapterProgress();
+            
+            alert('Blurting berhasil disimpan! Metode ini membantu menguatkan memori jangka panjang.');
+        }
+        
+        function showPreviousBlurting() {
+            const user = usersData[currentUser.username];
+            const chapterData = user.chapters[currentChapter.id];
+            
+            if (!chapterData || !chapterData.blurting) {
+                alert('Belum ada blurting yang disimpan untuk bab ini.');
+                return;
+            }
+            
+            document.getElementById('previousBlurtingText').textContent = chapterData.blurting;
+            document.getElementById('blurtingDate').textContent = `Ditulis pada: ${new Date(chapterData.blurtingDate).toLocaleDateString('id-ID')}`;
+            document.getElementById('blurtingModal').classList.add('active');
+        }
+        
+        function markChapterComplete() {
+            const check1 = document.getElementById('check1').checked;
+            const check2 = document.getElementById('check2').checked;
+            const check3 = document.getElementById('check3').checked;
+            const check4 = document.getElementById('check4').checked;
+            
+            if (!check1 || !check2 || !check3) {
+                alert('Bab hanya bisa ditandai selesai jika 3 checklist terpenuhi (baca materi, active recall, blurting)!');
+                return;
+            }
+            
+            const user = usersData[currentUser.username];
+            if (!user.chapters[currentChapter.id]) {
+                user.chapters[currentChapter.id] = { completed: false, progress: 0 };
+            }
+            
+            user.chapters[currentChapter.id].completed = true;
+            user.chapters[currentChapter.id].progress = 100;
+            user.chapters[currentChapter.id].completedDate = new Date().toISOString();
+            
+            // Update streak
+            updateStreak(currentUser.username);
+            
+            saveUsersData();
+            
+            // Tampilkan modal ucapan kelulusan
+            showCompletionMessage();
+        }
+        
+        function showCompletionMessage() {
+            const randomMessage = completionMessages[Math.floor(Math.random() * completionMessages.length)];
+            
+            document.getElementById('completionEmoji').textContent = randomMessage.emoji;
+            document.getElementById('completionTitle').textContent = randomMessage.title;
+            document.getElementById('completionMessage').textContent = randomMessage.message;
+            
+            document.getElementById('completionModal').classList.add('active');
+        }
+        
+        function updateProfileInfo() {
+            const user = usersData[currentUser.username];
+            const completedChapters = Object.values(user.chapters).filter(ch => ch.completed).length;
+            
+            const profileInfo = document.getElementById('userProfileInfo');
+            profileInfo.innerHTML = `
+                <div class="profile-card">
+                    <div class="profile-value">${currentUser.username}</div>
+                    <div class="profile-label">Username</div>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-value">${completedChapters}/${mathChapters.length}</div>
+                    <div class="profile-label">Bab Selesai</div>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-value">${user.streak} hari</div>
+                    <div class="profile-label">Streak</div>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-value">${user.premium ? 'Premium' : 'Reguler'}</div>
+                    <div class="profile-label">Status</div>
+                </div>
+            `;
+        }
+        
+        function updateProgressChart() {
+            const user = usersData[currentUser.username];
+            const chart = document.getElementById('progressChart');
+            
+            let html = '<div class="profile-info">';
+            mathChapters.forEach(chapter => {
+                const chapterData = user.chapters[chapter.id] || { completed: false, progress: 0 };
+                const progress = chapterData.progress || 0;
+                
+                html += `
+                    <div class="profile-card">
+                        <div class="profile-value">${progress}%</div>
+                        <div class="profile-label">Bab ${chapter.id}</div>
+                        <div class="progress-bar mt-1">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            chart.innerHTML = html;
+        }
+        
+        // FUNGSI QUIZ/TIMER
+        function startQuiz(duration) {
+            if (!currentChapter) {
+                alert('Silakan pilih bab terlebih dahulu!');
+                return;
+            }
+            
+            // Tentukan jumlah soal berdasarkan durasi
+            let questionCount;
+            switch(duration) {
+                case 5: // 5 menit
+                    questionCount = 5;
+                    quizDuration = 5 * 60; // 5 menit dalam detik
+                    break;
+                case 10: // 10 menit
+                    questionCount = 25;
+                    quizDuration = 10 * 60; // 10 menit dalam detik
+                    break;
+                case 25: // 25 menit
+                    questionCount = 50;
+                    quizDuration = 25 * 60; // 25 menit dalam detik
+                    break;
+                default:
+                    questionCount = 5;
+                    quizDuration = 5 * 60;
+            }
+            
+            // Ambil soal dari bab saat ini
+            const chapterQuestions = currentChapter.quizQuestions || [];
+            
+            // Jika tidak ada soal, buat soal default
+            if (chapterQuestions.length === 0) {
+                alert('Belum ada soal untuk bab ini. Sistem akan membuat soal default.');
+                generateDefaultQuestions();
+                return;
+            }
+            
+            // Duplikat soal jika diperlukan
+            quizQuestions = [];
+            while (quizQuestions.length < questionCount) {
+                quizQuestions.push(...chapterQuestions);
+            }
+            quizQuestions = quizQuestions.slice(0, questionCount);
+            
+            // Acak urutan soal
+            quizQuestions = shuffleArray(quizQuestions);
+            
+            // Inisialisasi jawaban
+            quizAnswers = new Array(questionCount).fill(-1);
+            currentQuestionIndex = 0;
+            
+            // Tampilkan modal quiz
+            showQuizModal();
+            
+            // Mulai timer
+            startTimer();
+            
+            // Tampilkan soal pertama
+            showQuestion(currentQuestionIndex);
+        }
+        
+        function generateDefaultQuestions() {
+            // Fallback jika tidak ada soal
+            quizQuestions = [
+                {
+                    question: "Apa yang dipelajari dalam bab ini?",
+                    options: ["Konsep dasar", "Rumus penting", "Contoh soal", "Semua benar"],
+                    correct: 3,
+                    explanation: "Semua aspek dipelajari dalam setiap bab"
+                }
+            ];
+            
+            quizDuration = 300; // 5 menit default
+            quizAnswers = [ -1 ];
+            currentQuestionIndex = 0;
+            
+            showQuizModal();
+            startTimer();
+            showQuestion(currentQuestionIndex);
+        }
+        
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+        
+        function showQuizModal() {
+            document.getElementById('quizModal').classList.add('active');
+            document.getElementById('quizTimer').textContent = formatTime(quizDuration);
+            document.getElementById('totalQuestions').textContent = `dari ${quizQuestions.length}`;
+            document.getElementById('submitQuizBtn').classList.add('hidden');
+        }
+        
+        function startTimer() {
+            quizTimeLeft = quizDuration;
+            
+            if (quizTimer) {
+                clearInterval(quizTimer);
+            }
+            
+            quizTimer = setInterval(() => {
+                quizTimeLeft--;
+                document.getElementById('quizTimer').textContent = formatTime(quizTimeLeft);
+                
+                // Timer berdetak ketika waktu hampir habis
+                if (quizTimeLeft <= 30 && quizTimeLeft > 0) {
+                    document.getElementById('quizTimer').classList.add('timer-pulse');
+                }
+                
+                if (quizTimeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        function showQuestion(index) {
+            if (index < 0 || index >= quizQuestions.length) return;
+            
+            currentQuestionIndex = index;
+            const question = quizQuestions[index];
+            const container = document.getElementById('quizQuestionsContainer');
+            
+            // Update progress
+            const progressPercent = ((index + 1) / quizQuestions.length) * 100;
+            document.getElementById('quizProgressFill').style.width = `${progressPercent}%`;
+            document.getElementById('currentQuestion').textContent = `Soal ${index + 1}`;
+            
+            // Tampilkan soal
+            container.innerHTML = `
+                <div class="quiz-question">
+                    <h3 class="mb-2">${question.question}</h3>
+                    <div class="quiz-options">
+                        ${question.options.map((option, i) => `
+                            <label class="quiz-option ${quizAnswers[index] === i ? 'selected' : ''}">
+                                <input type="radio" name="quizAnswer" value="${i}" 
+                                    ${quizAnswers[index] === i ? 'checked' : ''}
+                                    onchange="selectAnswer(${index}, ${i})">
+                                <span>${option}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Update tombol navigasi
+            document.getElementById('prevQuestionBtn').disabled = index === 0;
+            document.getElementById('nextQuestionBtn').textContent = 
+                index === quizQuestions.length - 1 ? 'Selesai →' : 'Selanjutnya →';
+                
+            // Tampilkan tombol submit jika di soal terakhir
+            if (index === quizQuestions.length - 1) {
+                document.getElementById('submitQuizBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('submitQuizBtn').classList.add('hidden');
+            }
+        }
+        
+        function selectAnswer(questionIndex, answerIndex) {
+            quizAnswers[questionIndex] = answerIndex;
+            
+            // Update tampilan untuk menunjukkan jawaban dipilih
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected');
+            });
+            event.target.closest('.quiz-option').classList.add('selected');
+            
+            // Update checklist jika semua soal terjawab
+            updateQuizChecklist();
+        }
+        
+        function updateQuizChecklist() {
+            const allAnswered = quizAnswers.every(answer => answer !== -1);
+            if (allAnswered) {
+                document.getElementById('check4').checked = true;
+                updateChapterProgress();
+            }
+        }
+        
+        function showPrevQuestion() {
+            if (currentQuestionIndex > 0) {
+                showQuestion(currentQuestionIndex - 1);
+            }
+        }
+        
+        function showNextQuestion() {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                showQuestion(currentQuestionIndex + 1);
+            } else {
+                submitQuiz();
+            }
+        }
+        
+        function submitQuiz() {
+            clearInterval(quizTimer);
+            
+            // Hitung skor
+            let correctCount = 0;
+            quizQuestions.forEach((question, index) => {
+                if (quizAnswers[index] === question.correct) {
+                    correctCount++;
+                }
+            });
+            
+            const score = Math.round((correctCount / quizQuestions.length) * 100);
+            const wrongCount = quizQuestions.length - correctCount;
+            
+            // Tampilkan hasil
+            document.getElementById('quizModal').classList.remove('active');
+            
+            // Tentukan pesan motivasi
+            let motivation = motivationMessages.find(m => score >= m.min);
+            if (!motivation) motivation = motivationMessages[motivationMessages.length - 1];
+            
+            // Update UI hasil
+            document.getElementById('quizScore').textContent = `${score}%`;
+            document.getElementById('correctAnswers').textContent = correctCount;
+            document.getElementById('wrongAnswers').textContent = wrongCount;
+            document.getElementById('resultsEmoji').textContent = motivation.emoji;
+            document.getElementById('motivationMessage').textContent = motivation.message;
+            
+            // Simpan skor
+            const user = usersData[currentUser.username];
+            if (!user.quizScores) user.quizScores = {};
+            if (!user.quizScores[currentChapter.id]) user.quizScores[currentChapter.id] = [];
+            
+            user.quizScores[currentChapter.id].push({
+                score: score,
+                date: new Date().toISOString(),
+                correct: correctCount,
+                total: quizQuestions.length
+            });
+            
+            saveUsersData();
+            
+            // Tampilkan modal hasil
+            document.getElementById('quizResultsModal').classList.add('active');
+        }
+        
+        function closeQuizResults() {
+            document.getElementById('quizResultsModal').classList.remove('active');
+        }
+        
+        function reviewQuiz() {
+            document.getElementById('quizResultsModal').classList.remove('active');
+            
+            // Tampilkan semua soal dengan jawaban benar/salah
+            const container = document.getElementById('quizQuestionsContainer');
+            container.innerHTML = '';
+            
+            quizQuestions.forEach((question, index) => {
+                const isCorrect = quizAnswers[index] === question.correct;
+                const userAnswer = quizAnswers[index];
+                
+                container.innerHTML += `
+                    <div class="quiz-question ${isCorrect ? 'correct' : 'incorrect'}">
+                        <h3 class="mb-2">Soal ${index + 1}: ${question.question}</h3>
+                        <div class="quiz-options">
+                            ${question.options.map((option, i) => {
+                                let className = '';
+                                if (i === question.correct) className = 'correct';
+                                else if (i === userAnswer && i !== question.correct) className = 'incorrect';
+                                
+                                return `
+                                    <div class="quiz-option ${className}">
+                                        <span>${option}</span>
+                                        ${i === question.correct ? ' ✓' : ''}
+                                        ${i === userAnswer && i !== question.correct ? ' ✗' : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        ${!isCorrect ? `<p class="mt-2"><strong>Penjelasan:</strong> ${question.explanation}</p>` : ''}
+                    </div>
+                `;
+            });
+            
+            // Tampilkan modal quiz lagi untuk review
+            document.getElementById('quizModal').classList.add('active');
+            document.getElementById('submitQuizBtn').classList.add('hidden');
+            document.getElementById('prevQuestionBtn').classList.add('hidden');
+            document.getElementById('nextQuestionBtn').classList.add('hidden');
+            document.getElementById('quizTimer').classList.add('hidden');
+        }
+        
+        // FUNGSI ADMIN
+        function loadAdminUserList() {
+            const tbody = document.getElementById('adminUserList');
+            tbody.innerHTML = '';
+            
+            Object.keys(usersData).forEach(username => {
+                if (username === 'admin') return; // Skip admin user
+                
+                const user = usersData[username];
+                const completedChapters = Object.values(user.chapters).filter(ch => ch.completed).length;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${username}</td>
+                    <td>${completedChapters}/${mathChapters.length}</td>
+                    <td>${user.streak} hari</td>
+                    <td><span class="status-badge ${user.premium ? 'status-premium' : 'status-regular'}">${user.premium ? 'Premium' : 'Reguler'}</span></td>
+                    <td>
+                        <div class="admin-actions">
+                            <button class="btn btn-small ${user.premium ? 'btn-warning' : 'btn-success'}" onclick="togglePremium('${username}')">
+                                ${user.premium ? 'Nonaktifkan' : 'Aktifkan'} Premium
+                            </button>
+                            <button class="btn btn-small btn-outline" onclick="resetUserProgress('${username}')">Reset Progress</button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        function togglePremium(username) {
+            const user = usersData[username];
+            user.premium = !user.premium;
+            
+            if (user.premium && !user.premiumSince) {
+                user.premiumSince = new Date().toISOString();
+            } else if (!user.premium) {
+                user.premiumSince = null;
+            }
+            
+            saveUsersData();
+            loadAdminUserList();
+            
+            alert(`Status premium untuk ${username} telah ${user.premium ? 'diaktifkan' : 'dinonaktifkan'}.`);
+        }
+        
+        function resetUserProgress(username) {
+            if (confirm(`Apakah Anda yakin ingin mereset progress untuk user ${username}?`)) {
+                const user = usersData[username];
+                user.chapters = {};
+                user.streak = 0;
+                user.lastLogin = null;
+                user.blurting = {};
+                user.activeRecall = {};
+                user.quizScores = {};
+                
+                saveUsersData();
+                loadAdminUserList();
+                
+                alert(`Progress untuk ${username} telah direset.`);
+            }
+        }
+        
+        function resetAllProgress() {
+            if (confirm('Apakah Anda yakin ingin mereset progress SEMUA user? Tindakan ini tidak dapat dibatalkan.')) {
+                Object.keys(usersData).forEach(username => {
+                    if (username !== 'admin') { // Jangan reset admin
+                        const user = usersData[username];
+                        user.chapters = {};
+                        user.streak = 0;
+                        user.lastLogin = null;
+                        user.blurting = {};
+                        user.activeRecall = {};
+                        user.quizScores = {};
+                    }
+                });
+                
+                saveUsersData();
+                loadAdminUserList();
+                
+                alert('Semua progress user telah direset.');
+            }
+        }
+        
+        // Expose fungsi ke global scope untuk event handler di HTML
+        window.togglePremium = togglePremium;
+        window.resetUserProgress = resetUserProgress;
+        window.showDonationPage = showDonationPage;
+        window.startQuiz = startQuiz;
+        window.selectAnswer = selectAnswer;
+    </script>
+</body>
+</html>
